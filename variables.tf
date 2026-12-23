@@ -90,9 +90,12 @@ variable "instances" {
     ami_id        = string
     instance_type = string
     subnet_key    = string
+    private_ip    = string
     sg_key        = string
     key_pair_key  = string
     instance_name = string
-    private_ip    = string
+
+    ssh_user = string
+    commands = list(string)
   }))
 }

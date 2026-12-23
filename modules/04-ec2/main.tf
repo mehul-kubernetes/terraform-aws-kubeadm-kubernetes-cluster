@@ -17,4 +17,17 @@ resource "aws_instance" "main" {
   tags = {
     Name = each.value.instance_name
   }
+
+  # SSH Connection
+  connection {
+    type        = "ssh"
+    user        = each.value.ssh_user
+    private_key = var.private_key_pems[each.value.key_pair_key]
+    host        = self.public_ip
+  }
+
+  # Terraform Provisioner
+  provisioner "remote-exec" {
+    inline = each.value.commands
+  }
 }

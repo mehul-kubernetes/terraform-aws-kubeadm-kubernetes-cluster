@@ -80,6 +80,14 @@ instances = {
     key_pair_key  = "k8s-cluster-keypair"
     instance_name = "controlplane"
     private_ip    = "10.0.1.11"
+
+    ssh_user = "ubuntu"
+
+    commands = [
+      "sudo apt update -y",
+      "sudo apt install -y nginx",
+      "sudo systemctl enable --now nginx"
+    ]
   }
 
   node01 = {
@@ -90,5 +98,31 @@ instances = {
     key_pair_key  = "k8s-cluster-keypair"
     instance_name = "node01"
     private_ip    = "10.0.1.12"
+
+    ssh_user = "ubuntu"
+
+    commands = [
+      "sudo apt update -y",
+      "sudo apt install -y nginx",
+      "sudo systemctl enable --now nginx"
+    ]
+  }
+
+  node02 = {
+    ami_id        = "ami-03a112ae6a20795ec"
+    instance_type = "t3.micro"
+    subnet_key    = "k8s-cluster-public-subnet"
+    sg_key        = "k8s-cluster-sg"
+    key_pair_key  = "k8s-cluster-keypair"
+    instance_name = "node02"
+    private_ip    = "10.0.1.13"
+
+    ssh_user = "ubuntu"
+
+    commands = [
+      "sudo apt update -y",
+      "sudo apt install -y nginx",
+      "sudo systemctl enable --now nginx"
+    ]
   }
 }

@@ -25,3 +25,13 @@ output "private_key_paths" {
     key => value.filename
   }
 }
+
+output "private_key_pems" {
+  description = "Generated private key PEM contents"
+  sensitive   = true
+
+  value = {
+    for key, value in tls_private_key.main :
+    key => value.private_key_pem
+  }
+}

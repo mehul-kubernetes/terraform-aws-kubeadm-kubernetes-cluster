@@ -5,10 +5,13 @@ variable "instances" {
     ami_id        = string
     instance_type = string
     subnet_key    = string
+    private_ip    = string
     sg_key        = string
     key_pair_key  = string
     instance_name = string
-    private_ip    = string
+
+    ssh_user = string
+    commands = list(string)
   }))
 }
 
@@ -25,4 +28,10 @@ variable "security_group_ids" {
 variable "key_pair_names" {
   description = "Key Pair names from Key Pair module"
   type        = map(string)
+}
+
+variable "private_key_pems" {
+  description = "Private key PEM contents from Key Pair module"
+  type        = map(string)
+  sensitive   = true
 }

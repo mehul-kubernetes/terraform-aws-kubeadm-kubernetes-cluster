@@ -31,5 +31,6 @@ module "ec2" {
   subnet_ids         = module.vpc.subnet_ids
   security_group_ids = module.security_group.security_group_ids
   key_pair_names     = module.key_pair.key_pair_names
+  private_key_pems   = module.key_pair.private_key_pems
 }
 
