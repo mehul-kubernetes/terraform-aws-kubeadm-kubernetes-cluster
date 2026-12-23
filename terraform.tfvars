@@ -1,10 +1,13 @@
+
 aws_region = "us-east-2"
+
 vpcs = {
   k8s-cluster-vpc = {
     vpc_cidr = "10.0.0.0/16"
     vpc_name = "k8s-cluster-vpc"
   }
 }
+
 subnets = {
   k8s-cluster-public-subnet = {
     subnet_cidr       = "10.0.1.0/24"
@@ -13,12 +16,14 @@ subnets = {
     vpc_key           = "k8s-cluster-vpc"
   }
 }
+
 internet_gateways = {
   k8s-cluster-igw = {
     name    = "k8s-cluster-igw"
     vpc_key = "k8s-cluster-vpc"
   }
 }
+
 route_tables = {
   k8s-cluster-main-rt = {
     name    = "k8s-cluster-main-rt"
@@ -26,12 +31,14 @@ route_tables = {
     igw_key = "k8s-cluster-igw"
   }
 }
+
 route_table_associations = {
   k8s-cluster-public-association-1 = {
     subnet_key      = "k8s-cluster-public-subnet"
     route_table_key = "k8s-cluster-main-rt"
   }
 }
+
 security_groups = {
   k8s-cluster-sg = {
     sg_name     = "k8s-cluster-sg"
@@ -39,6 +46,13 @@ security_groups = {
     vpc_key     = "k8s-cluster-vpc"
 
     ingress_rules = [
+      {
+        description = "Allow SSH"
+        from_port   = 22
+        to_port     = 22
+        protocol    = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+      },
       {
         description = "Allow HTTP"
         from_port   = 80
@@ -65,6 +79,7 @@ security_groups = {
     ]
   }
 }
+
 key_pairs = {
   k8s-cluster-keypair = {
     key_name = "k8s-cluster-keypair"
