@@ -7,7 +7,7 @@ variable "instances" {
     subnet_key    = string
     private_ip    = string
     sg_key        = string
-    key_pair_key  = string
+    key_pair      = string
     instance_name = string
 
     ssh_user = string

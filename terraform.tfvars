@@ -77,7 +77,7 @@ instances = {
     instance_type = "t3.micro"
     subnet_key    = "k8s-cluster-public-subnet"
     sg_key        = "k8s-cluster-sg"
-    key_pair_key  = "k8s-cluster-keypair"
+    key_pair      = "k8s-cluster-keypair"
     instance_name = "controlplane"
     private_ip    = "10.0.1.11"
 
@@ -95,7 +95,7 @@ instances = {
     instance_type = "t3.micro"
     subnet_key    = "k8s-cluster-public-subnet"
     sg_key        = "k8s-cluster-sg"
-    key_pair_key  = "k8s-cluster-keypair"
+    key_pair      = "k8s-cluster-keypair"
     instance_name = "node01"
     private_ip    = "10.0.1.12"
 
@@ -113,7 +113,7 @@ instances = {
     instance_type = "t3.micro"
     subnet_key    = "k8s-cluster-public-subnet"
     sg_key        = "k8s-cluster-sg"
-    key_pair_key  = "k8s-cluster-keypair"
+    key_pair      = "k8s-cluster-keypair"
     instance_name = "node02"
     private_ip    = "10.0.1.13"
 

@@ -12,8 +12,7 @@ resource "aws_instance" "main" {
 
   associate_public_ip_address = true
 
-  key_name = var.key_pair_names[each.value.key_pair_key]
-
+  key_name = var.key_pair_names[each.value.key_pair]
   tags = {
     Name = each.value.instance_name
   }
@@ -22,7 +21,7 @@ resource "aws_instance" "main" {
   connection {
     type        = "ssh"
     user        = each.value.ssh_user
-    private_key = var.private_key_pems[each.value.key_pair_key]
+    private_key = var.private_key_pems[each.value.key_pair]
     host        = self.public_ip
   }
 
