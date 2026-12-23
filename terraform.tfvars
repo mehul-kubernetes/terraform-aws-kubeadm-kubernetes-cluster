@@ -79,7 +79,7 @@ instances = {
     sg_key        = "k8s-cluster-sg"
     key_pair_key  = "k8s-cluster-keypair"
     instance_name = "controlplane"
-    private_ip    = 10.0.1.11
+    private_ip    = "10.0.1.11"
   }
 
   node01 = {
@@ -89,5 +89,6 @@ instances = {
     sg_key        = "k8s-cluster-sg"
     key_pair_key  = "k8s-cluster-keypair"
     instance_name = "node01"
+    private_ip    = "10.0.1.12"
   }
 }
