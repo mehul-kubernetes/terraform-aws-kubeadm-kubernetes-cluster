@@ -8,6 +8,7 @@ variable "instances" {
     sg_key        = string
     key_pair_key  = string
     instance_name = string
+    private_ip    = string
   }))
 }
 

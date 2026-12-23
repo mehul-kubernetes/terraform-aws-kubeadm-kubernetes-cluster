@@ -4,6 +4,7 @@ resource "aws_instance" "main" {
   ami           = each.value.ami_id
   instance_type = each.value.instance_type
   subnet_id     = var.subnet_ids[each.value.subnet_key]
+  private_ip    = each.value.private_ip
 
   vpc_security_group_ids = [
     var.security_group_ids[each.value.sg_key]
