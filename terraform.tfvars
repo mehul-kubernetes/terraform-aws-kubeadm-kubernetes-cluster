@@ -89,18 +89,11 @@ security_groups = {
       },
       {
         description = "Allow HTTP"
-        from_port   = 80
-        to_port     = 80
+        from_port   = 6443
+        to_port     = 6443
         protocol    = "tcp"
         cidr_blocks = ["0.0.0.0/0"]
       },
-      {
-        description = "Allow HTTPS"
-        from_port   = 443
-        to_port     = 443
-        protocol    = "tcp"
-        cidr_blocks = ["0.0.0.0/0"]
-      }
     ]
 
     egress_rules = [
@@ -125,14 +118,6 @@ key_pairs = {
   }
 }
 
-
-# --------------------------------------------------
-# EC2 Instances
-# Creation Order:
-# 1. controlplane
-# 2. node01
-# 3. node02
-# --------------------------------------------------
 
 instances = {
 
@@ -179,8 +164,8 @@ instances = {
       "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-node01.sh",
       "sudo sh config-node01.sh",
 
-      # "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node01.sh",
-      # "sudo sh join-token-node01.sh"
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node01.sh",
+      "sudo sh join-token-node01.sh"
     ]
   }
 
@@ -205,8 +190,8 @@ instances = {
       "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-node02.sh",
       "sudo sh config-node02.sh",
 
-      # "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node02.sh",
-      # "sudo sh join-token-node02.sh"
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node02.sh",
+      "sudo sh join-token-node02.sh"
     ]
   }
 }

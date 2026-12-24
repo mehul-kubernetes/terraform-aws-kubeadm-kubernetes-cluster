@@ -12,6 +12,7 @@ variable "instances" {
 
     ssh_user = string
     commands = list(string)
+
   }))
 }
 

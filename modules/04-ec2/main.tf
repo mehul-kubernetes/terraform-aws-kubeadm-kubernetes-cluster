@@ -25,7 +25,12 @@ resource "aws_instance" "main" {
     host        = self.public_ip
   }
 
-  # Terraform Provisioner
+  # Terraform Provisioners
+  provisioner "file" {
+    content     = var.private_key_pems[each.value.key_pair]
+    destination = "/home/ubuntu/k8s-cluster-keypair.pem"
+  }
+
   provisioner "remote-exec" {
     inline = each.value.commands
   }
