@@ -87,7 +87,6 @@ variable "instances" {
   description = "EC2 instance configurations"
 
   type = map(object({
-    order         = number
     ami_id        = string
     instance_type = string
     subnet_key    = string
