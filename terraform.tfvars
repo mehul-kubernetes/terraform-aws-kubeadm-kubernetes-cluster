@@ -176,9 +176,11 @@ instances = {
     ssh_user = "ubuntu"
 
     commands = [
-      "sudo apt update -y",
-      "sudo apt install -y nginx",
-      "sudo systemctl enable --now nginx"
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-node01.sh",
+      "sudo sh config-node01.sh",
+
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node01.sh",
+      "sudo sh join-token-node01.sh"
     ]
   }
 
@@ -200,9 +202,11 @@ instances = {
     ssh_user = "ubuntu"
 
     commands = [
-      "sudo apt update -y",
-      "sudo apt install -y nginx",
-      "sudo systemctl enable --now nginx"
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-node02.sh",
+      "sudo sh config-node02.sh",
+
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node02.sh",
+      "sudo sh join-token-node02.sh"
     ]
   }
 
