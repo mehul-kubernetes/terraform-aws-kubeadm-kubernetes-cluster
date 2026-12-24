@@ -209,5 +209,4 @@ instances = {
       "sudo sh join-token-node02.sh"
     ]
   }
-
 }
