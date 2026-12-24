@@ -24,10 +24,10 @@ module "key_pair" {
   key_pairs = var.key_pairs
 }
 
-module "controlplane" {
+module "controlplane01" {
   source = "./modules/04-ec2"
 
-  instances          = { controlplane = var.instances["controlplane"] }
+  instances          = { controlplane01 = var.instances["controlplane01"] }
   subnet_ids         = module.vpc.subnet_ids
   security_group_ids = module.security_group.security_group_ids
   key_pair_names     = module.key_pair.key_pair_names
@@ -37,7 +37,7 @@ module "controlplane" {
 module "node01" {
   source = "./modules/04-ec2"
 
-  depends_on = [module.controlplane]
+  depends_on = [module.controlplane01]
 
   instances          = { node01 = var.instances["node01"] }
   subnet_ids         = module.vpc.subnet_ids
