@@ -114,7 +114,7 @@ key_pairs = {
 instances = {
 
   # ------------------------------------------------
-  # Control Plane
+  # ControlPlane
   # ------------------------------------------------
 
   controlplane01 = {
@@ -124,7 +124,7 @@ instances = {
     subnet_key    = "k8s-cluster-public-subnet"
     sg_key        = "k8s-cluster-sg"
     key_pair      = "k8s-cluster-keypair"
-    instance_name = "controlplane"
+    instance_name = "controlplane01"
     private_ip    = "173.30.1.10"
 
     ssh_user = "ubuntu"
@@ -136,52 +136,52 @@ instances = {
   }
 
   # ------------------------------------------------
-  # Worker Node 01
+  # WorkerNode01
   # ------------------------------------------------
 
-  node01 = {
+  workernode01 = {
 
     ami_id        = "ami-03a112ae6a20795ec"
     instance_type = "t3.micro"
     subnet_key    = "k8s-cluster-public-subnet"
     sg_key        = "k8s-cluster-sg"
     key_pair      = "k8s-cluster-keypair"
-    instance_name = "node01"
+    instance_name = "workernode01"
     private_ip    = "173.30.1.11"
 
     ssh_user = "ubuntu"
 
     commands = [
-      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-node01.sh",
-      "sudo sh config-node01.sh",
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-workernode01.sh",
+      "sudo sh config-workernode01.sh",
 
-      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node01.sh",
-      "sudo sh join-token-node01.sh"
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-workernode01-token.sh",
+      "sudo sh join-workernode01-token.sh"
     ]
   }
 
   # ------------------------------------------------
-  # Worker Node 02
+  # WorkerNode02
   # ------------------------------------------------
 
-  node02 = {
+  workernode02 = {
 
     ami_id        = "ami-03a112ae6a20795ec"
     instance_type = "t3.micro"
     subnet_key    = "k8s-cluster-public-subnet"
     sg_key        = "k8s-cluster-sg"
     key_pair      = "k8s-cluster-keypair"
-    instance_name = "node02"
+    instance_name = "workernode02"
     private_ip    = "173.30.1.12"
 
     ssh_user = "ubuntu"
 
     commands = [
-      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-node02.sh",
-      "sudo sh config-node02.sh",
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/config-workernode02.sh",
+      "sudo sh config-workernode02.sh",
 
-      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-token-node02.sh",
-      "sudo sh join-token-node02.sh"
+      "sudo wget https://raw.githubusercontent.com/mehul-kubernetes/k8scluster-config-scripts/refs/heads/main/aws/join-workernode02-token.sh",
+      "sudo sh join-workernode02-token.sh"
     ]
   }
 }
